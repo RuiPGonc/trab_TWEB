@@ -10,11 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
+    
     <script src="logica.js" defer></script>
 </head>
 
 <body>
-
+<script src="logica.js"></script>
     <header>
         
         <nav>
@@ -650,6 +651,71 @@
                                 </div>
                             </div>
                         </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="ticketSection">
+            <div>
+                <div class="buyTicketHeader">
+                    <h3>15 - 21 March 2027 - Fira Gran Via, Barcelona</h3>
+                    <h2>MWC27 - Buy your ticket</h2>
+                    <p>Choose your ticket model and the days that you want to assist.</p>
+                </div>
+                <div class="buy">
+                    <div class="buyForm">
+                        <h3>Buy form</h3>
+                        <form>
+                            <div class="fields">
+                                <div class="field">
+                                    <label for="ticketType">Ticket Type</label>
+                                    <select id="ticketType" name="ticketType" required>
+                                        <option value="" disabled selected>Choose your ticket type</option>
+                                        <option value="VIP">VIP</option>
+                                        <option value="General">General</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="ticketsNumber">Number of tickets</label>
+                                    <input id="ticketsNumber" type="number" max="6" min="1" value="1">
+                                </div>
+                                <div class="field">
+                                    <label for="startDate">Start Date</label>
+                                    <input type="date" id="startDate" min="2027-03-15" max="2027-03-21">
+                                </div>
+                                <div class="field">
+                                    <label for="endDate">End Date</label>
+                                    <input type="date" id="endDate" min="2027-03-15" max="2027-03-21">
+                                </div>
+                            </div>
+
+                            <div class="workshopField">
+                                <input type="checkbox" id="workshop">
+                                <label for="workshop">Include workshop</label>
+                                <span>+25€ by ticket</span>
+                            </div>
+                            
+                            <div id="pricePlaceholder">
+                                <div>
+                                    <p>Week days</p>
+                                    <p>Regular 30€ - VIP 50€</p>
+                                </div>
+                                <div>
+                                    <p>Weekend</p>
+                                    <p>Regular 45€ - VIP 70€</p>
+                                </div>
+                                <p id="discountSuggestion">Get 10% off when you book 2 days, or 20% off for 3 days or more. Discount applies to tickets only.</p>
+                            </div>
+                            <input type="submit" id="btnCalculatePrice" value="Calculate Price">
+                        </form>
+
+                    </div>
+                   <div class="resumeForm">
+                        <div class="programForm"></div>      <!-- 4 sessões -->
+                        <div class="ticketsForm"></div>      <!-- VIP-1, VIP-2… -->
+                        <div class="totalForm"></div>        <!-- total + detalhes + botões -->
+                        <div class="buyerForm"></div>        <!-- nome/email, começa oculto -->
+                        <div class="confirmMessage"></div>   <!-- "Obrigado, Ana!…" -->
                     </div>
                 </div>
             </div>

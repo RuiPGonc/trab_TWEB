@@ -304,7 +304,7 @@
     /* Coluna do texto (mais recolhida para dentro) */
     .firstSection>div {
         flex: 1.20;        /* Dá mais largura à coluna do texto */
-        max-width: 100%;         /* Faz o texto ficar mais para dentro e com linhas mais confortáveis */
+        max-width: 100%;         /* Faz o texto ficar mais para dentro */
     }
 
     .firstSection h2 {
@@ -555,7 +555,7 @@
 
     /* Nome e cargo sobrepostos na parte inferior do cartão */
     .speaker_Card {
-        position: absolute;
+        position: absolute; /*Todo não há uma forma sintetizada de esvcever sito?*/
         left: 0;
         right: 0;
         bottom: 0;
@@ -579,7 +579,7 @@
         font-size: 13.5px;
         line-height: 1.35;
         color: rgba(255, 255, 255, 0.88);
-        display: -webkit-box;
+        display: -webkit-box;  /*Todo o que é isto?*/
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
@@ -620,7 +620,7 @@
         transition: background-color 0.2s ease;
     }
 
-    .caroussel>div:last-child button:hover:not([aria-disabled="true"]) {
+    .caroussel>div:last-child button:hover:not([aria-disabled="true"]) { /*Todo o que é isto?*/
         background-color: #095d94;
     }
 
@@ -637,7 +637,7 @@
         width: 1px;
         height: 1px;
         overflow: hidden;
-        clip: rect(0 0 0 0);
+        clip: rect(0 0 0 0); /*Todo o que é isto?*/
         white-space: nowrap;
     }
 
@@ -816,5 +816,197 @@
         background-color: var(--azul-noite);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
+    
+    /* --------------------------------------------Buy Your ticket section--------------------------------------------*/
+    .ticketSection>div{
+        width: 100%;               /* num flex em coluna, margin auto encolhia o div ao tamanho do conteúdo */
+        margin: 0 auto;
+        margin-bottom: 50px;
+    }
+    .ticketSection{
+        background-color: var(--azul-noite);
+        display: flex;
+        flex-direction: column;
+        color: var(--branco);
+    }
+    .buyTicketHeader{
+        text-align: center;
+        padding: 50px 20px;
+    }
 
+    /* Contentor dos dois blocos: lado a lado, alinhados pelo topo */
+    .buy{
+        display: flex;
+        align-items: flex-start;   /* alinha os blocos pelo topo (com center, o mais baixo ficava a meio) */
+        gap: 32px;                 /* espaço entre o bloco branco e o da direita */
+        max-width: 1500px;         /* sem largura máxima, o margin: 0 auto não tem o que centrar, preenche o espaço todo */
+        margin: 0 auto;
+        padding: 0 24px;           /* margem lateral em ecrãs mais estreitos */
+    }
+    
+    .buyTicketHeader h2 {
+        text-align: center;
+        color: var(--branco);
+        font-size: 50px;
+        font-weight: 700;
+        padding: 10px;
+    }
+
+    .buyTicketHeader h3{
+        color: var(--turquesa);
+        text-transform: uppercase;
+    }
    
+    .buyForm, .resumeForm{
+        display: flex;             /* o conteúdo de cada bloco empilha-se em coluna */
+        flex-direction: column;
+        flex: 1;                   /* os dois blocos dividem a largura em partes iguais */
+        border-radius: 12px;  /* cantos arredondados*/
+        padding: 32px;
+        gap: 24px;
+    }
+
+    /* Bloco formulário */
+    .buyForm{
+        background-color: var(--branco);
+        color: var(--azul-noite);
+    }
+
+    .buyForm>h3{
+        font-weight: 700;
+        font-size: 22px;
+    }
+
+    /* O form empilha os grupos (campos, workshop, preços, botão) com espaço igual entre eles */
+    .buyForm form{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Os 4 campos em grelha: 2 colunas quando há espaço, 1 quando não há */
+    .fields{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .field{
+        display: flex;
+        flex-direction: column;    /* label por cima do input */
+        gap: 6px;
+    }
+
+    .field label{
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    /* Inputs e select com o mesmo aspeto: altos, com borda suave e cantos arredondados */
+    .field input,
+    .field select{
+        height: 48px;
+        padding: 0 14px;
+        border: 1px solid #c9cddb;
+        border-radius: 6px;
+        background-color: var(--branco);
+        color: var(--azul-noite);
+        font: inherit;             /* os campos não herdam a fonte da página por defeito */
+        font-size: 15px;
+    }
+
+    /* Realça o campo onde se está a escrever */
+    .field input:focus,
+    .field select:focus{
+        border-color: var(--rosa);
+        outline: 2px solid var(--rosa);
+        outline-offset: 1px;
+    }
+
+    /* Linha da checkbox: caixa + texto à esquerda, preço à direita, dentro de uma moldura */
+    .workshopField{
+        display: flex;
+        align-items: center;       /* caixa, texto e preço alinhados ao centro na vertical */
+        gap: 12px;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 1px solid #c9cddb;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .workshopField input{
+        width: 20px;
+        height: 20px;
+        accent-color: var(--rosa); /* cor da checkbox quando está marcada */
+        cursor: pointer;
+    }
+
+    .workshopField label{
+        cursor: pointer;
+    }
+
+    .workshopField span{
+        margin-left: auto;         /* empurra o +25€ para a direita */
+        font-size: 13px;
+        font-weight: 500;
+        color: #4a5070;
+    }
+
+    /* Bloco da direita: os resultados, num cartão translúcido sobre o azul-noite */
+    .resumeForm{
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Linha a separar o total do programa e dos bilhetes */
+    .totalForm{
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Caixa cinzenta com a tabela de preços */
+    #pricePlaceholder{
+        display: grid;
+        grid-template-columns: 1fr 1fr;   /* duas colunas iguais: week days | weekend */
+        gap: 12px 24px;
+        padding: 16px;
+        border-radius: 8px;
+        background-color: var(--creme);
+        font-size: 13px;
+        line-height: 1.5;
+        color: #3b4062;
+    }
+
+    /* "Week days" e "Weekend" a negrito, como títulos */
+    #pricePlaceholder div p:first-child{
+        font-weight: 700;
+        color: var(--azul-noite);
+    }
+
+    #discountSuggestion{
+        margin-top: 10px;
+        grid-column: 1 / -1;              /* ocupa da primeira à última coluna */
+    }
+
+    /* Botão: ocupa a largura toda do form (o flex em coluna estica-o) */
+    #btnCalculatePrice{
+        height: 52px;
+        padding: 0 24px;
+        border: none;
+        border-radius: 6px;
+        background-color: var(--rosa);
+        color: var(--branco);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    #btnCalculatePrice:hover{
+        background-color: var(--rosa-escuro);
+    }
