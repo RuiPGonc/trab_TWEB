@@ -967,8 +967,8 @@
 }
 
 
-/*--------------------------------------------Eigthth Section-----------------------------------------------------------*/
-    .eightSection {
+/*--------------------------------------------Event Highlight Section-----------------------------------------------------------*/
+    .eventHighlightSection {
         background: url(img/fundos/gradiente-mwc26.jpg) center /cover;
         display: flex;
         flex-direction: column;   /* título por cima, vídeo por baixo */
@@ -977,14 +977,14 @@
         padding: 40px 48px;
     }
 
-    .eightSection h2 {
+    .eventHighlightSection h2 {
         text-align: center;
         color: var(--branco);
         font-size: 24px;
         font-weight: 700;
     }
 
-    .eightSection .video {
+    .eventHighlightSection .video {
         width: 45%; 
         min-width: 320px;
         aspect-ratio: 16 / 9; /*proporção do video*/
@@ -993,7 +993,7 @@
         background-color: #000;
     }
 
-    .eightSection iframe {
+    .eventHighlightSection iframe {
         width: 100%;
         height: 100%;
         border: 0;
@@ -1561,4 +1561,87 @@
         display: block;            /* o "Thank you, user!" fica numa linha própria */
         margin-bottom: 4px;
         font-size: 20px;
+    }
+
+/*------------------------------------------------Secção NewsLetter-------------------------------------------------------*/
+
+    /* Faixa azul-noite com a largura toda do ecrã */
+    .newsletterBand{
+        background: var(--azul-noite) url(./img/fundos/gradiente-mwc26.jpg) bottom/cover ;
+    }
+
+    /* Conteúdo da faixa: texto à esquerda, caixa do email à direita, com as margens da nav */
+    .newsLetterSubscribe{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        max-width: var(--largura-max);
+        margin: 0 auto;
+        padding: 32px 48px;
+    }
+
+
+    .newsletterMessage{
+        font-size: 18px;
+        color: var(--branco);
+    }
+
+    /* Caixa branca que envolve o campo e o botão */
+    .newsLetterForm{
+        flex: 0 1 840px;              /* até 840px de largura, mas pode encolher se faltar espaço */
+        padding: 8px;
+        border-radius: 8px;
+        background-color: var(--branco);
+    }
+
+    /* Quando se escreve no email, a caixa toda fica realçada */
+    .newsLetterForm:focus-within{
+        outline: 2px solid var(--turquesa);
+        outline-offset: 2px;
+    }
+
+    /* Campo e botão lado a lado */
+    .newsLetterForm form{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Campo de email sem borda: a moldura é a caixa branca */
+    .newsLetterForm input[type="email"]{
+        flex: 1;                      /* ocupa o espaço todo que o botão deixa livre */
+        min-width: 0;
+        height: 48px;
+        padding: 0 16px;
+        border: none;
+        outline: none;                /* o realce é feito na caixa, com :focus-within */
+        background: transparent;
+        color: var(--azul-noite);
+        font: inherit;
+        font-size: 16px;
+    }
+
+    .newsLetterForm input[type="email"]::placeholder{
+        color: #6b7080;
+    }
+
+    .newsLetterForm input[type="submit"]{
+        height: 48px;
+        padding: 0 32px;
+        border: none;
+        border-radius: 6px;
+        background-color: var(--azul);
+        color: var(--branco);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .newsLetterForm input[type="submit"]:hover{
+        background-color: #02619c;    /* azul mais escuro */
     }

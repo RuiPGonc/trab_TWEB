@@ -15,7 +15,6 @@
 </head>
 
 <body>
-<script src="logica.js"></script>
     <header>
         
         <nav>
@@ -441,14 +440,14 @@
                 </li>
             </ul>
         </section>
-        <section class="eightSection">
+        <section class="eventHighlightSection">
             <h2>Event highlights</h2>
             <div class="video">
                 <iframe src="https://player.vimeo.com/video/1170741291" title="MWC event highlights"
                     allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
         </section>
-                <section class="pastSpeakers">
+        <section class="pastSpeakers">
             <div>
                 <!--Todo Rui ver este elemento. props in line?-->
                 <a href="#speakers-list" role="button">
@@ -683,7 +682,7 @@
                 <div class="buy">
                     <div class="buyForm">
                         <h3>Buy form</h3>
-                        <form>
+                        <form id="calculatePriceForm">
                             <div class="fields">
                                 <div class="field">
                                     <label for="ticketType">Ticket Type</label>
@@ -728,7 +727,7 @@
                         </form>
 
                     </div>
-                   <div class="resumeForm" hidden>  
+                   <div class="resumeForm" id="resumePannel" hidden>  
                         <div class="programForm">
                             <h3>Program</h3>
                             <div id="programList"></div> <!-- 4 sessões -->
@@ -740,11 +739,11 @@
                         </div>      
                         <div class="totalForm">  <!-- total + detalhes + botões -->
                             <p id="totalPrice"></p>                 <!-- "Total: 354,00€" + link "(see details)" -->
-                            <div id="priceDetails" hidden></div>    <!-- linhas do cálculo -->
+                            <div id="priceDetails" ></div>    <!-- linhas do cálculo -->
                             <button type="button" id="btnConfirmTickets">Confirm</button>
                             <button type="button" id="btnCancelTickets">Cancel</button>
                         </div>       
-                        <div class="buyerForm" hidden>
+                        <div class="buyerForm" id="buyerForm" hidden>
                             <form>
                                 <div class="fields">
                                     <h3>Buyer data</h3>
@@ -760,24 +759,25 @@
                                    <button type="submit" id="btnConfirmBuy">Complete purchase</button>
                             </form>
                         </div>        <!-- nome/email, começa oculto -->
-                        <div class="confirmMessage" hidden>
+                        <div class="confirmMessage" id="confirmMessage" hidden>
                         </div>   
                     </div>
                 </div>
             </div>
         </section>
     </main>
-    <aside>
-        <div>
-            <p>Stay up to date on the latest <strong>#MWC27</strong> news</p>
-            <form action="#" method="get">
-                <label for="emailForSubscription">
-                    Your email address
-                </label>
-                <!--Todo Rui verificar estas labels-->
-                <input type="email" name="email" autocomplete="email" required="" placeholder="Your email address">
-                <input type="submit" value="Subscribe">
-            </form>
+    <aside class="newsletterBand">
+        <div class="newsLetterSubscribe">
+            <div class="newsletterMessage">
+                <p>Stay up to date on the latest <strong>#MWC27</strong> news</p>
+            </div>
+            <div class="newsLetterForm">
+                <form>
+                    <label for="emailForSubscription" class="sr-only">Your email address</label>
+                    <input id="emailForSubscription" type="email" name="email" autocomplete="email" required="" placeholder="Your email address">
+                    <input type="submit" value="Subscribe">
+                </form>
+            </div>
         </div>
     </aside>
 
