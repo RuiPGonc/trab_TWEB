@@ -1019,7 +1019,130 @@
         background-color: var(--azul-noite);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
-    
+    /* --------------------------------------------   KeyHeadlinesSection   --------------------------------------------*/
+
+    .KeyHeadlinesSection {
+        max-width: var(--largura-max);        /* Mantém a secção centrada e mais recolhida nas laterais */
+        margin: 0 auto;
+        padding: 80px 48px;
+        color: #000000;                       /* no original, títulos e datas desta secção são pretos */
+
+        h2{
+            margin-bottom: 24px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+    }
+
+    /* Duas colunas iguais: notícia grande | lista das três pequenas */
+    .headlinesGrid{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+
+    /* Hover em todas as notícias: o título fica rosa */
+    .headlinesGrid h3{
+        transition: color 0.2s;
+    }
+
+    .headlinesGrid a:hover h3{
+        color: var(--rosa);
+    }
+
+    /* Notícia grande (SoftBank): imagem, título e data empilhados */
+    .leftTopic{
+        .newsMain{
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .newsMain>img{                /* só a fotografia, não os ícones da data */
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        h3{
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+    }
+
+    /* Três notícias pequenas, umas por baixo das outras */
+    .rightTopic{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        /* Cada notícia: imagem com largura fixa à esquerda, texto à direita */
+        a{
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        a>img{                        /* só a fotografia */
+            width: 100%;
+            height: 180px;
+            object-fit: cover;        /* corta a imagem para preencher a caixa sem a deformar */
+            border-radius: 12px;
+        }
+
+        a>div{                        /* coluna do texto: título por cima, data por baixo */
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        h3{
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+    }
+
+    /* Linha da data e da etiqueta (igual em todas as notícias) */
+    .newsMeta{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 500;
+
+        >img{                         /* ícone do calendário*/
+            width: 18px;
+            height: 18px;
+        }
+
+        time{
+            margin-right: 8px;        /* afasta a etiqueta da data */
+        }
+    }
+
+    /* Etiqueta "Press Release" em forma de pílula */
+    .newsTag{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 30px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background-color: #e6007d;            /* rosa das etiquetas: mais vivo do que o dos botões */
+        color: var(--branco);
+        font-size: 13px;
+        font-weight: 700;
+
+        img{
+            width: 18px;
+            height: 18px;
+            filter: brightness(0) invert(1);   /* o SVG é preto: assim fica branco */
+        }
+    }
+
+
     /* --------------------------------------------Buy Your ticket section--------------------------------------------*/
     .ticketSection>div{
         width: 100%;               /* num flex em coluna, margin auto encolhia o div ao tamanho do conteúdo */
@@ -1163,10 +1286,14 @@
         border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    /* Linha a separar o total do programa e dos bilhetes */
+    /* Zona do total: linha por cima; total e detalhes ocupam a linha toda, os botões ficam lado a lado */
     .totalForm{
         padding-top: 24px;
         border-top: 1px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 12px;
     }
 
     /* Caixa cinzenta com a tabela de preços */
@@ -1194,7 +1321,8 @@
     }
 
     /* Botão: ocupa a largura toda do form (o flex em coluna estica-o) */
-    #btnCalculatePrice{
+    #btnCalculatePrice,
+    #btnConfirmBuy{
         height: 52px;
         padding: 0 24px;
         border: none;
@@ -1210,6 +1338,227 @@
         transition: background-color 0.2s;
     }
 
-    #btnCalculatePrice:hover{
+    #btnCalculatePrice:hover,
+    #btnConfirmBuy:hover{
         background-color: var(--rosa-escuro);
+    }
+
+
+    /* ---------- Resultados (bloco da direita no tickets Form) ---------- */
+
+    /* Um elemento com o atributo hidden fica sempre escondido, mesmo que o CSS lhe dê display: flex ou grid */
+    [hidden]{
+        display: none !important;
+    }
+
+
+    .programForm h3,
+    .ticketsForm h3{
+        margin-bottom: 14px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--turquesa);
+    }
+
+    /* As 4 sessões em grelha: 2 colunas quando há espaço, 1 quando não há */
+    #programList{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+    }
+
+    /* Cartão de uma sessão (criado pelo JS): data, título e orador empilhados */
+    .session{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.06);
+        transition: background-color 0.2s;
+    }
+
+    .session:hover{
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .sessionDate{
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .sessionTitle{
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    .sessionSpeaker{
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Bilhetes VIP-1, VIP-2… em secções destacadas lado a lado, que passam à linha seguinte se não couberem */
+    #ticketsList{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .ticket{
+        padding: 8px 16px;
+        border-radius: 999px;      /* radius grande = pontas totalmente redondas */
+        background-color: var(--rosa);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    /* "Total: 354,00€" e a caixa de detalhes ocupam a linha toda do .totalForm */
+    #totalPrice,
+    #priceDetails{
+        flex-basis: 100%;
+    }
+
+    #totalPrice{
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    /* "(see details)": um botão com aspeto de link (criado pelo JS dentro do #totalPrice) */
+    .linkDetails{
+        margin-left: 8px;
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--turquesa);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .linkDetails:hover{
+        text-decoration: underline;
+    }
+
+    /* Caixa com as contas do total */
+    #priceDetails{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 16px 20px;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.06);
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Cada linha do detalhe: descrição à esquerda, valor à direita */
+    .detailLine{
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .detailLine--subtotal,
+    .detailLine--total{
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .detailLine--discount{
+        color: var(--turquesa);
+    }
+
+    .detailLine--total{
+        font-weight: 700;
+        color: var(--branco);
+    }
+
+    /* Botões Confirm e Cancel: mesmo tamanho, cores diferentes */
+    #btnConfirmTickets,
+    #btnCancelTickets{
+        height: 48px;
+        padding: 0 28px;
+        border-radius: 6px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    #btnConfirmTickets{
+        border: none;
+        background-color: var(--rosa);
+        color: var(--branco);
+    }
+
+    #btnConfirmTickets:hover{
+        background-color: var(--rosa-escuro);
+    }
+
+    /* Cancel é secundário: só contorno */
+    #btnCancelTickets{
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        background-color: transparent;
+        color: var(--branco);
+    }
+
+    #btnCancelTickets:hover{
+        border-color: var(--branco);
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Formulário do comprador: cartão branco dentro do bloco escuro */
+    .buyerForm{
+        padding: 24px;
+        border-radius: 12px;
+        background-color: var(--branco);
+        color: var(--azul-noite);
+    }
+
+    .buyerForm form{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* O título está dentro da grelha .fields: assim ocupa a linha toda em vez de uma célula */
+    .buyerForm h3{
+        grid-column: 1 / -1;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    /* Mensagens de erro (escritas pelo JS); vazias, não ocupam espaço */
+    .formError{
+        font-size: 13px;
+        font-weight: 500;
+        color: #b00020;
+    }
+
+    .formError:empty{
+        display: none;
+    }
+
+    .confirmMessage{
+        padding: 24px;
+        border: 1px solid var(--turquesa);
+        border-radius: 12px;
+        background-color: rgba(69, 201, 182, 0.12);
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .confirmMessage strong{
+        display: block;            /* o "Thank you, user!" fica numa linha própria */
+        margin-bottom: 4px;
+        font-size: 20px;
     }
