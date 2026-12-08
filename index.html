@@ -682,7 +682,7 @@
                 <div class="buy">
                     <div class="buyForm">
                         <h3>Buy form</h3>
-                        <form id="calculatePriceForm">
+                        <form id="calculatePriceForm" novalidate>
                             <div class="fields">
                                 <div class="field">
                                     <label for="ticketType">Ticket Type</label>
@@ -704,8 +704,9 @@
                                     <label for="endDate">End Date</label>
                                     <input type="date" id="endDate" min="2027-03-15" max="2027-03-21">
                                 </div>
+                                
                             </div>
-
+                            <div class="formError" id="formErrors"></div>
                             <div class="workshopField">
                                 <input type="checkbox" id="workshop">
                                 <label for="workshop">Include workshop</label>
@@ -723,6 +724,7 @@
                                 </div>
                                 <p id="discountSuggestion">Get 10% off when you book 2 days, or 20% off for 3 days or more. Discount applies to tickets only.</p>
                             </div>
+                            
                             <input type="submit" id="btnCalculatePrice" value="Calculate Price">
                         </form>
 
@@ -738,29 +740,53 @@
                              <div id="ticketsList"></div> <!-- VIP-1, VIP-2… -->
                         </div>      
                         <div class="totalForm">  <!-- total + detalhes + botões -->
-                            <p id="totalPrice"></p>                 <!-- "Total: 354,00€" + link "(see details)" -->
-                            <div id="priceDetails" ></div>    <!-- linhas do cálculo -->
-                            <button type="button" id="btnConfirmTickets">Confirm</button>
-                            <button type="button" id="btnCancelTickets">Cancel</button>
-                        </div>       
-                        <div class="buyerForm" id="buyerForm" hidden>
-                            <form>
+                            <p class="totalLine">Total: <span id="totalPrice"></span> <button type="button" id="viewDetailsBtn" class="linkDetails">(view details)</button></p>
+                            <div id="viewDetails" hidden>            
+                                <div id="priceDetails" ></div>   
+                                <div id="priceSubtotal"></div>
+                                <div id="total_tickets">
+                                    <p>Tickets subtotal</p><span></span>
+                                </div>
+                                <div id="total_discount">
+                                    <p></p><span></span>
+                                </div>
+                                <div id="total_workshop">
+                                    <p></p><span></span>
+                                </div>
+                                  <div id="total_final">
+                                    <p>Total</p><span></span>
+                                </div>
+  
+                            </div>
+                                <div class="buyerForm" id="buyerForm" hidden>
+                            <form novalidate>
                                 <div class="fields">
-                                    <h3>Buyer data</h3>
+                                    <h3>Purchase info</h3>
                                     <div class="field">
                                         <label for="dataBuyerName">Name</label>
-                                        <input type="text" id="dataBuyerName" required>
+                                        <input type="text" id="dataBuyerName" >
+                                        <p class="formError" id="nameError"></p>
                                     </div>
                                     <div class="field">
                                         <label for="dataBuyerEmail">Email</label>
-                                        <input type="email" id="dataBuyerEmail" required>
+                                        <input type="email" id="dataBuyerEmail" >
+                                        <p class="formError" id="emailError"></p>
                                     </div>
                                 </div>
-                                   <button type="submit" id="btnConfirmBuy">Complete purchase</button>
+
                             </form>
                         </div>        <!-- nome/email, começa oculto -->
-                        <div class="confirmMessage" id="confirmMessage" hidden>
-                        </div>   
+                        <div class="confirmMessage" id="confirmMessage" role="status" hidden><!--role status é por uma questão de acessibilidade. para a mensagems er lida pelo browser em voz alta.-->
+                            <div>
+                                <h3></h3>
+                                <p></p>
+                            </div>
+                        </div>  
+                            <button type="button" id="btnConfirmTickets">Confirm</button>
+                            <button type="button" id="btnConfirmBuy" hidden>Complete purchase</button>
+                            <button type="button" id="btnCancelTickets">Cancel</button>
+                        </div>       
+                     
                     </div>
                 </div>
             </div>
