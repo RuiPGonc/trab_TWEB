@@ -1630,3 +1630,82 @@ header nav {
 /* ==========================================================================
    FOOTER
    ========================================================================== */
+
+footer{
+    background: var(--navy) url(./img/fundos/gradiente-mwc26.jpg) bottom / cover;
+    color: white;
+    gap: 48px 64px;
+    padding: 40px 53px;
+    display: grid;
+    grid-template-columns: 260px repeat(4, 1fr);   /* 5 colunas: o logo + 4 iguais */
+   }
+
+.footerLinks {
+    grid-column: 2 / -1; /*da coluna 2 à ultima coluna*/
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 grupos por linha */
+    gap: 40px 24px;
+    
+}
+
+.footerBrand ul{
+    display: flex;
+    gap:10px;
+}
+
+.socialLinks a {
+    display: flex;             
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: background-color 0.2s;
+}
+.socialLinks a:hover {
+    border-radius: 20%;
+    background-color: var(--blueDark);
+}
+
+.socialLinks img {
+    filter: brightness(0) invert(1);   /* as imagens são pretas: assim ficam brancas */
+}
+
+
+.footerBottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: subgrid;  /* usa as mesmas colunas do footer */
+    padding-top: 32px;
+}
+
+.footerApps {
+     padding-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap:12px;
+    align-content: flex-start;   /* junta as linhas no topo em vez de as espalhar */
+    grid-column: 1 / 3; /* Linha de baixo: as apps ocupam as colunas 1 e 2*/
+
+}
+
+.footerApps p {
+    width: 100%;          /* o texto ocupa a linha toda e empurra os botões para baixo */
+    margin: 0;
+}
+
+.footerApps a {
+    display: block;       /* o <a> é inline: assim fica do tamanho da imagem */
+}
+
+.footerApps img {
+    height: 30px;         /* fixas só a altura, a largura acompanha a proporção */
+    width: auto;
+}
+
+.copyright{
+    grid-column: 3 / -1;
+    padding-top: 32px;
+    font-size: small;
+}
