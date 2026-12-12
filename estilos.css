@@ -1709,3 +1709,316 @@ footer{
     padding-top: 32px;
     font-size: small;
 }
+
+/* Botão hamburger: só aparece abaixo de 1200px */
+.menuToggle,
+.menuBtn {
+    display: none;
+}
+
+/* ---------- Até 1200px: portátil e tablet ---------- */
+@media (max-width: 1200px) {
+
+    /* HEADER: menu hamburger.
+       A nav passa a ser a referência do painel que abre por baixo */
+    header nav {
+        position: relative;
+    }
+
+    .menuBtn {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .menuBtn span {
+        width: 26px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: var(--white);
+    }
+
+    /* O grupo da direita fica escondido até o menu ser aberto */
+    .navRight {
+        display: none;
+        position: absolute;
+        top: 100%;                /* logo abaixo da nav */
+        left: 0;
+        right: 0;
+        z-index: 20;              /* por cima do hero */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px 24px 24px;
+        background-color: var(--navy);
+    }
+
+    /* Checkbox marcada = mostra o menu.
+       O ~ apanha o .navRight que vem depois da checkbox, dentro do mesmo pai */
+    .menuToggle:checked ~ .navRight {
+        display: flex;
+    }
+
+    /* As opções do menu ficam umas por baixo das outras */
+    .menu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        width: 100%;
+    }
+
+    .menuItem {
+        width: 100%;
+    }
+
+    /* O submenu deixa de flutuar: abre dentro do painel, a empurrar o resto para baixo */
+    .submenu {
+        position: static;
+        margin-top: 12px;
+    }
+
+    .submenu::before {
+        display: none;            /* retirar a seta do menu pendente */
+    }
+
+    /* FOOTER: 5 colunas já não cabem; o logo passa para uma linha própria em cima
+       e os links ocupam a linha toda por baixo, em 4 colunas */
+    footer {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .footerBrand,
+    .footerLinks {
+        grid-column: 1 / -1;
+    }
+
+    /* com a linha toda livre, o logo esticava: fica com a largura que tinha na coluna */
+    .footerBrand > a img {
+        width: 260px;
+    }
+}
+
+/* ---------- Até 900px: tablet ---------- */
+@media (max-width: 900px) {
+
+    /* HERO */
+    .hero {
+        padding: 56px 24px 64px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    /* CONVERSATIONS e CONNECT HEALTH: imagem em cima, texto por baixo */
+    .conversations,
+    .connectHealth {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+        padding: 56px 24px;
+    }
+
+    /* ECOSYSTEM */
+    .ecosystem > div {
+        max-width: 90%;
+    }
+
+    /* NUMBERS: 3 cartões por linha e números mais pequenos */
+    .numbers li {
+        flex-basis: calc((100% - 28px) / 3);
+        padding: 32px 12px;
+    }
+
+    .numbers li span {
+        font-size: 2.25rem;
+    }
+
+    /* THEMES, EXPERIENCE, HEADLINES, PARTNERS: menos margem lateral */
+    .themes,
+    .experience,
+    .headlines,
+    .partners {
+        padding: 56px 24px;
+    }
+
+    /* EXPERIENCE: 2 colunas */
+    .experience ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* HEADLINES: notícia grande em cima, lista por baixo */
+    .headlinesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    /* PARTNERS: 3 colunas */
+    .partners ul {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* TICKETS: formulário em cima, resultados por baixo */
+    .buy {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ---------- Até 600px: telemóvel ---------- */
+@media (max-width: 600px) {
+
+    /* HEADER: a barra de cima não cabe e o logo fica mais pequeno */
+    .topBar {
+        display: none;
+    }
+
+    header nav {
+        padding: 12px 20px;
+    }
+
+    .mainBar > a img {
+        width: 160px;
+    }
+
+    /* HERO */
+    .hero {
+        padding: 40px 20px 56px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin-bottom: 24px;
+    }
+
+    .heroText {
+        font-size: 17px;
+        gap: 20px;
+    }
+
+    .hero .btnPink {
+        margin-top: 40px;
+    }
+
+    /* Margens laterais mais pequenas em todas as secções */
+    .conversations,
+    .connectHealth,
+    .themes,
+    .experience,
+    .headlines,
+    .partners {
+        padding: 40px 20px;
+    }
+
+    .conversations h2,
+    .connectHealth h2 {
+        font-size: 24px;
+    }
+
+    .conversations p,
+    .connectHealth p {
+        font-size: 16px;
+    }
+
+    /* NUMBERS: 2 cartões por linha */
+    .numbers li {
+        flex-basis: calc((100% - 14px) / 2);
+    }
+
+    .numbers li span {
+        font-size: 2rem;
+    }
+
+    /* EXPERIENCE: 1 coluna */
+    .experience ul {
+        grid-template-columns: 1fr;
+    }
+
+    /* HIGHLIGHTS: o vídeo ocupa a largura toda */
+    .highlights {
+        padding: 40px 20px;
+    }
+
+    .highlights .video {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* HEADLINES: em cada notícia pequena, imagem em cima e texto por baixo */
+    .headlines h2 {
+        font-size: 26px;
+    }
+
+    .newsMain h3 {
+        font-size: 22px;
+    }
+
+    .newsItem {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .newsItem > img {
+        height: 200px;
+    }
+
+    /* NEWSLETTER: texto em cima, caixa do email por baixo */
+    .newsletterContent {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 32px 20px;
+    }
+
+    .newsletterForm {
+        flex: none;               /* em coluna, os 840px de base seriam altura */
+    }
+
+    .newsletterForm input[type="submit"] {
+        padding: 0 16px;
+    }
+
+    /* PARTNERS: 2 colunas */
+    .partners ul {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    /* TICKETS */
+    .ticketsIntro {
+        padding: 40px 20px;
+    }
+
+    .ticketsIntro h2 {
+        font-size: 32px;
+    }
+
+    .buy {
+        padding: 0 12px;
+    }
+
+    .buyForm,
+    .resumeForm {
+        padding: 20px;
+    }
+
+    .priceTable {
+        grid-template-columns: 1fr;
+    }
+
+    /* FOOTER: uma só coluna */
+    footer {
+        grid-template-columns: 1fr;
+        padding: 32px 20px;
+    }
+
+    /* anula as posições de cima (1 / 3, 3 / -1): sem isto o grid criava colunas extra */
+    .footerApps,
+    .copyright {
+        grid-column: auto;
+    }
+
+    .footerLinks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
