@@ -18,7 +18,7 @@ const btnViewDetails = document.querySelector('#viewDetailsBtn');
 
 
 //const priceDetailsPannel = document.querySelector('#priceDetails');
-const resumePannel = document.querySelector('#resumePanel');
+const resumePanel = document.querySelector('#resumePanel');
 const buyerFormPannel = document.querySelector('#buyerForm');
 const confirmMessage = document.querySelector('#confirmMessage');
 const confirmMessageTitle = document.querySelector('#confirmMessage h3');
@@ -67,8 +67,7 @@ window.addEventListener('load', function () {
 });  
 
 function init(){
-   
-    resetPainel();
+       resetPanel();
 }
 
 
@@ -95,7 +94,7 @@ confirmMessage.addEventListener("click", function (event) {
     }
 });
 
-btnCancelTickets.addEventListener("click", resetPainel);
+btnCancelTickets.addEventListener("click", resetPanel);
 
 btnViewDetails.addEventListener("click",function(event){
   event.preventDefault();
@@ -381,7 +380,7 @@ function validateBuyForm() {
     return errors.length === 0; //true or false
 }
 
-function showResumePannel() { resumePannel.hidden = false;}
+function showResumePannel() { resumePanel.hidden = false;}
 function showBuyerFormPannel() { 
     buyerForm.hidden= false;
     btnConfirmTickets.hidden=true;
@@ -390,12 +389,12 @@ function showBuyerFormPannel() {
 function showConfirmMessagePannel() { confirmMessage.hidden= false;}
 function hideConfirmMessage() { 
     confirmMessage.hidden = true;
-    resetPainel();
+    resetPanel();
  }
 
 
-function resetPainel() {
-    resumePannel.hidden = true; // alterar o css aqui não resulta porque há um important no css a editar o hidden.
+function resetPanel() {
+    resumePanel.hidden = true; // alterar o css aqui não resulta porque há um important no css a editar o hidden.
     buyerFormPannel.hidden = true; 
     btnConfirmBuy.hidden=true;
     btnConfirmTickets.hidden=false;
