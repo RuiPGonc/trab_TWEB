@@ -18,7 +18,7 @@ const btnViewDetails = document.querySelector('#viewDetailsBtn');
 
 
 //const priceDetailsPannel = document.querySelector('#priceDetails');
-const resumePannel = document.querySelector('#resumePannel');
+const resumePannel = document.querySelector('#resumePanel');
 const buyerFormPannel = document.querySelector('#buyerForm');
 const confirmMessage = document.querySelector('#confirmMessage');
 const confirmMessageTitle = document.querySelector('#confirmMessage h3');
@@ -36,14 +36,14 @@ const programList = document.querySelector('#programList');
 
 
 // Linhas fixas do detalhe do preço: cada uma tem um <p> (texto) e um <span> (valor)
-const totalTicketsValue = document.querySelector('#total_tickets span');
-const totalDiscountRow = document.querySelector('#total_discount');
-const totalDiscountText = document.querySelector('#total_discount p');
-const totalDiscountValue = document.querySelector('#total_discount span');
-const totalWorkshopRow = document.querySelector('#total_workshop');
-const totalWorkshopText = document.querySelector('#total_workshop p');
-const totalWorkshopValue = document.querySelector('#total_workshop span');
-const totalFinalValue = document.querySelector('#total_final span');
+const totalTicketsValue = document.querySelector('#totalTickets span');
+const totalDiscountRow = document.querySelector('#totalDiscount');
+const totalDiscountText = document.querySelector('#totalDiscount p');
+const totalDiscountValue = document.querySelector('#totalDiscount span');
+const totalWorkshopRow = document.querySelector('#totalWorkshop');
+const totalWorkshopText = document.querySelector('#totalWorkshop p');
+const totalWorkshopValue = document.querySelector('#totalWorkshop span');
+const totalFinalValue = document.querySelector('#totalFinal span');
 
 
 // Sessões de 15 a 21 de março de 2027
