@@ -411,59 +411,66 @@ header nav {
    KEYNOTE SPEAKERS SECTION
    ========================================================================== */
 .keynoteSpeakers {
-  background-color: #020842;
-  color: var(--white);
-  padding: 56px 32px;
+    background-color: #020842;
+    color: var(--white);
+    padding: 56px 32px;
 }
 
 .keynoteSpeakers h2 {
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0 0 36px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 36px;
 }
 
-.Speaker h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.3rem;
-  margin: 0 0 4px;
-  color: var(--white);
+/* Grelha dos 5 oradores */
+.keynoteList {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
 }
 
-.Speaker .cargo {
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.35rem;
-  color: var(--white);
-  margin: 0 0 12px;
+/* Cartão de cada orador: foto, nome, cargo e biografia empilhados */
+.keynoteCard {
+    display: flex;
+    flex-direction: column;
 }
 
-.Speaker .bio {
-  font-size: 0.78rem;
-  line-height: 1.45rem;
-  color: var(--white);
-  margin-top: auto;
-  margin-bottom: 0;
+.keynoteCard img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: top center;
+    margin-bottom: 14px;
+    background-color: #11185a;
+    transition: transform 0.3s ease;
 }
 
-.grelha {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+/* Hover: a foto cresce um pouco */
+.keynoteCard:hover img {
+    transform: scale(1.03);
 }
 
-.Speaker img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  margin-bottom: 14px;
-  background-color: #11185a;
+.keynoteCard h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3rem;
+    margin: 0 0 4px;
+}
+
+.keynoteCard .role {
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35rem;
+    margin: 0 0 12px;
+}
+
+.keynoteCard .bio {
+    font-size: 0.78rem;
+    line-height: 1.45rem;
 }
 
 /* ==========================================================================
@@ -602,6 +609,16 @@ header nav {
     overflow: hidden;
 }
 
+/* Hover nos cartões dos temas: sobem um pouco e ganham fundo */
+.themesList li {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.themesList li:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
 .theme {
     display: flex;
     flex-direction: column;
@@ -659,7 +676,7 @@ header nav {
 /*texto por baixo do titulo*/
 .experience > div p {
     font-size: 1.12rem;
-    font-weight: 50;
+    font-weight: 400;
     color: #4b5563;
     line-height: 1.6;
     margin: 0;
@@ -851,6 +868,15 @@ header nav {
     height: 100%;
     object-fit: cover;
     object-position: top center;
+}
+
+/* Hover nos cartões dos speakers: a foto aproxima */
+.speakersList img {
+    transition: transform 0.3s ease;
+}
+
+.speakersList a:hover img {
+    transform: scale(1.05);
 }
 
 /* Degradê escuro na base do cartão para ler bem o nome e cargo */
@@ -1199,6 +1225,15 @@ header nav {
     text-decoration: none;
     color: inherit;
   
+}
+
+/* Hover nos parceiros: o logo cresce um pouco */
+.partnersList img {
+    transition: transform 0.2s ease;
+}
+
+.partnersList li:hover img {
+    transform: scale(1.05);
 }
 
 /* Todos os logos com a mesma altura*/
@@ -1708,6 +1743,11 @@ footer{
     
 }
 
+/* Hover nos links do footer: sublinhado */
+.footerLinks a:hover {
+    text-decoration: underline;
+}
+
 .footerBrand ul{
     display: flex;
     gap:10px;
@@ -1904,6 +1944,11 @@ footer{
         padding: 56px 24px;
     }
 
+    /* KEYNOTE SPEAKERS: 3 cartões por linha (os outros 2 passam para a linha de baixo) */
+    .keynoteList {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
     /* EXPERIENCE: 2 colunas */
     .experience ul {
         grid-template-columns: repeat(2, 1fr);
@@ -1988,6 +2033,16 @@ footer{
 
     .numbers li span {
         font-size: 2rem;
+    }
+
+    /* KEYNOTE SPEAKERS: 2 cartões por linha e menos margem lateral */
+    .keynoteSpeakers {
+        padding: 40px 20px;
+    }
+
+    .keynoteList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 16px;
     }
 
     /* EXPERIENCE: 1 coluna */
