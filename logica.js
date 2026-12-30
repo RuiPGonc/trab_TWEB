@@ -268,7 +268,6 @@ function calculateFinalPrice(tickets,num,workshop,discount){
     return price;
 }
 
-
 function getDiscount(days){
     if(days===2){
         return { value: 0.1, description: "Discount 2 days (-10%)" };
