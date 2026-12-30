@@ -751,7 +751,7 @@ header nav {
     margin: 0 0 18px;
 }
 
-/* Link inferior azul com seta */
+/* Link inferior azul*/
 .experience li span {
     display: inline-flex;
     align-items: center;
@@ -761,17 +761,6 @@ header nav {
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--blue);
-}
-
-.experience li span::after {
-    content: "→";
-    font-size: 1rem;
-    line-height: 1;
-    transition: transform 0.2s ease;
-}
-
-.experience li a:hover span::after {
-    transform: translateX(4px);
 }
 
 /* ==========================================================================
@@ -853,7 +842,7 @@ header nav {
     flex: 0 0 260px;          /* largura fixa: assim sabemos quanto deslizar */
 }
 
-/* CARROSSEL SÓ COM CSS
+/* CARROSSEL com CSS
    Os rádios ficam escondidos; clicar numa seta (label) marca o rádio ligado pelo "for".
    Com o "Fim" marcado, a lista desliza para a esquerda até o último cartão encostar à direita:
    100% (largura visível) - largura total da lista (8 cartões + 7 gaps + padding dos lados) */
@@ -861,7 +850,7 @@ header nav {
     display: none;
 }
 
-#slideEnd:checked ~ .speakersList {
+#slideEnd:checked ~ .speakersList { /*~ os irmaos que vem depois dele no html e com o mesmo pai*/
     transform: translateX(calc(100% - (8 * 260px + 7 * 20px + 2 * 32px))); /* 100% é a largura visível. Subtrai-se a largura total da lista (8 cartões, 7 gaps e o padding dos dois lados).*/
 }
 
@@ -898,8 +887,8 @@ header nav {
     inset: 0;
     background: linear-gradient(180deg,
         rgba(4, 3, 50, 0) 38%,
-    rgba(8, 6, 68, 0.45) 66%,
-    rgba(5, 4, 48, 0.94) 100%);
+        rgba(8, 6, 68, 0.45) 66%,
+        rgba(5, 4, 48, 0.94) 100%);
     pointer-events: none;
 }
 
@@ -971,7 +960,7 @@ header nav {
 }
 
 .carouselButtons label:first-of-type {
-    order: 1;
+    order: 1; /*posição em relação aos irmaos*/
 }
 
 .carouselButtons label:last-of-type {
