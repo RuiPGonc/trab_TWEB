@@ -13,6 +13,12 @@
     --white: #ffffff;
     --border: #c9cddb;        /* bordas dos campos dos formulários */
     --error: #b00020;         /* mensagens de erro */
+    --navyLight: #111647;     /* cartões sobre fundos escuros */
+    --black: #000000;
+    --text: #111827;          /* texto escuro nas secções brancas */
+    --gray: #4b5563;          /* texto secundário */
+    --grayBlue: #3b4062;      /* texto secundário dos formulários */
+    --line: #e5e5e5;          /* linhas separadoras claras */
 
     --font: "Inter", Arial, sans-serif;
     --maxWidth: 1536px;       /* largura máxima do conteúdo */
@@ -96,6 +102,9 @@ html {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     white-space: nowrap;      /* o texto do botão não parte em duas linhas */
+    border: none;             /* para quando é um <button> */
+    font-family: inherit;     /* os <button> não herdam a fonte por defeito */
+    cursor: pointer;
     transition: background-color 0.2s;
 }
 
@@ -246,7 +255,7 @@ header nav {
 /* Linha cinzenta entre as opções (não aparece antes da primeira) */
 .submenu li + li {
     /*um li logo depois de outro li*/
-    border-top: 1px solid #e5e5e5;
+    border-top: 1px solid var(--line);
 }
 
 /* Cada elemento a: texto à esquerda, chevron à direita */
@@ -411,7 +420,7 @@ header nav {
    KEYNOTE SPEAKERS SECTION
    ========================================================================== */
 .keynoteSpeakers {
-    background-color: #020842;
+    background-color: var(--navy);
     color: var(--white);
     padding: 56px 32px;
 }
@@ -445,7 +454,7 @@ header nav {
     object-fit: cover;
     object-position: top center;
     margin-bottom: 14px;
-    background-color: #11185a;
+    background-color: var(--navyLight);
     transition: transform 0.3s ease;
 }
 
@@ -503,8 +512,8 @@ header nav {
    NUMBERS SECTION
    ========================================================================== */
 .numbers {
-    background: #090d3a;
-    color: #ffffff;
+    background: var(--navy);
+    color: var(--white);
     padding: 54px 12px;
     text-align: center;
 }
@@ -534,7 +543,7 @@ header nav {
     flex: 0 0 calc((100% - 80px) / 5);
     min-width: 0;
     min-height: 100px;
-    background-color: #111647;
+    background-color: var(--navyLight);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
     padding: 44px 22px;
@@ -568,7 +577,7 @@ header nav {
     line-height: 1.45;
     margin: 0;
     max-width: 195px;
-    color: #ffffff;
+    color: var(--white);
 }
 
 /* ==========================================================================
@@ -654,8 +663,8 @@ header nav {
    EXPERIENCE SECTION
    ========================================================================== */
 .experience {
-    background-color: #ffffff;
-    color: #111827;
+    background-color: var(--white);
+    color: var(--text);
     padding: 64px 48px;
 }
 
@@ -669,7 +678,7 @@ header nav {
 .experience > div h2 {
     font-size: 2.15rem;
     font-weight: 700;
-    color: #0b0f19;
+    color: var(--text);
     margin: 0 0 16px;
     letter-spacing: -0.02em;
 }
@@ -677,7 +686,7 @@ header nav {
 .experience > div p {
     font-size: 1.12rem;
     font-weight: 400;
-    color: #4b5563;
+    color: var(--gray);
     line-height: 1.6;
     margin: 0;
 }
@@ -709,7 +718,7 @@ header nav {
     border-radius: 10px;
     overflow: hidden;
     margin-bottom: 20px;
-    background-color: #f3f4f6;
+    background-color: var(--cream);
 }
 
 .experience li img {
@@ -728,7 +737,7 @@ header nav {
 .experience li h3 {
     font-size: 1.35rem;
     font-weight: 300;
-    color: #111827;
+    color: var(--text);
     line-height: 1.35;
     margin: 0 0 12px;
 }
@@ -737,7 +746,7 @@ header nav {
 .experience li p {
     font-size: 0.95rem;
     font-weight: 300;
-    color: #4b5563;
+    color: var(--gray);
     line-height: 1.6;
     margin: 0 0 18px;
 }
@@ -751,7 +760,7 @@ header nav {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #0077b6;
+    color: var(--blue);
 }
 
 .experience li span::after {
@@ -790,7 +799,7 @@ header nav {
     aspect-ratio: 16 / 9; /*proporção do video*/
     border-radius: 8px;
     overflow: hidden;         /* corta os cantos do iframe para ficarem redondos */
-    background-color: #000;
+    background-color: var(--black);
 }
 
 .highlights iframe {
@@ -811,7 +820,7 @@ header nav {
     justify-content: center;
     gap: 32px;
     padding: 24px 0;
-    background: #030336 url(./img/fundos/keynote-fundo.svg) center / cover;
+    background: var(--navy) url(./img/fundos/keynote-fundo.svg) center / cover;
 }
 
 .pastSpeakers h2 {
@@ -820,7 +829,7 @@ header nav {
     font-weight: 700;
     line-height: 1.2;
     margin: 0 24px 40px;
-    color: #ffffff;
+    color: var(--white);
 }
 
 /* Contentor do carrossel */
@@ -836,21 +845,24 @@ header nav {
     flex-wrap: nowrap;        /* Impede que os cartões saltem para a linha de baixo */
     gap: 20px;
     padding: 0 32px;
-    overflow-x: auto;         /* Ativa o scroll horizontal tipo carrossel */
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-}
-
-.speakersList::-webkit-scrollbar {
-    display: none;
+    transition: transform 0.4s ease;   /* desliza quando muda de posição */
 }
 
 /* Cada cartão com largura e altura uniformes */
 .speakersList > li {
-    flex: 0 0 calc((100% - 80px) / 5);
-    min-width: 240px;
-    max-width: 260px;
-    scroll-snap-align: start;
+    flex: 0 0 260px;          /* largura fixa: assim sabemos quanto deslizar */
+}
+
+/* CARROSSEL SÓ COM CSS
+   Os rádios ficam escondidos; clicar numa seta (label) marca o rádio ligado pelo "for".
+   Com o "Fim" marcado, a lista desliza para a esquerda até o último cartão encostar à direita:
+   100% (largura visível) - largura total da lista (8 cartões + 7 gaps + padding dos lados) */
+.slideRadio {
+    display: none;
+}
+
+#slideEnd:checked ~ .speakersList {
+    transform: translateX(calc(100% - (8 * 260px + 7 * 20px + 2 * 32px))); /* 100% é a largura visível. Subtrai-se a largura total da lista (8 cartões, 7 gaps e o padding dos dois lados).*/
 }
 
 .speakersList a {
@@ -859,8 +871,8 @@ header nav {
     height: 350px;            /* Mesma altura para todos os cartões */
     border-radius: 12px;
     overflow: hidden;
-    color: #ffffff;
-    background-color: #111338;
+    color: var(--white);
+    background-color: var(--navyLight);
 }
 
 .speakersList img {
@@ -909,7 +921,7 @@ header nav {
     font-size: 16px;
     font-weight: 700;
     line-height: 1.3;
-    color: #ffffff;
+    color: var(--white);
 }
 
 .speakerCard p {
@@ -936,50 +948,63 @@ header nav {
     height: 3px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.25);
-    box-shadow: inset 24px 0 0 #0b74b8;
+    box-shadow: inset 24px 0 0 var(--blue);
 }
 
-.carouselButtons button {
+.carouselButtons label {
     position: relative;
     width: 44px;
     height: 44px;
     border: none;
     border-radius: 8px;
-    background-color: #0b74b8;
-    color: #ffffff;
+    background-color: var(--blue);
+    color: var(--white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.carouselButtons button:hover {
-    background-color: #095d94;
+.carouselButtons label:hover {
+    background-color: var(--blueDark);
 }
 
-.carouselButtons button:first-of-type {
+.carouselButtons label:first-of-type {
     order: 1;
 }
 
-.carouselButtons button:last-of-type {
+.carouselButtons label:last-of-type {
     order: 3;
 }
 
+/* A seta da posição atual fica apagada (já lá estamos) */
+#slideStart:checked ~ .carouselButtons label:first-of-type,
+#slideEnd:checked ~ .carouselButtons label:last-of-type {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* No fim, a parte azul da linha indicadora passa para a direita */
+#slideEnd:checked ~ .carouselButtons::before {
+    box-shadow: inset -24px 0 0 var(--blue);
+}
+
 /* Setas desenhadas via CSS */
-.carouselButtons button::after {
+.carouselButtons label::after {
     content: "";
     width: 10px;
     height: 10px;
-    border-top: 2px solid #ffffff;
-    border-right: 2px solid #ffffff;
+    border-top: 2px solid var(--white);
+    border-right: 2px solid var(--white);
 }
 
-.carouselButtons button:first-of-type::after {
+.carouselButtons label:first-of-type::after {
     transform: rotate(-135deg);   /* seta para a esquerda */
     margin-left: 3px;
 }
 
-.carouselButtons button:last-of-type::after {
+.carouselButtons label:last-of-type::after {
     transform: rotate(45deg);     /* seta para a direita */
     margin-right: 3px;
 }
@@ -992,7 +1017,7 @@ header nav {
     max-width: var(--maxWidth);   /* Mantém a secção centrada e mais recolhida nas laterais */
     margin: 0 auto;
     padding: 80px 48px;
-    color: #000000;               /* no original, títulos e datas desta secção são pretos */
+    color: var(--black);               /* no original, títulos e datas desta secção são pretos */
 }
 
 .headlines h2 {
@@ -1164,7 +1189,7 @@ header nav {
 }
 
 .newsletterForm input[type="email"]::placeholder {
-    color: #6b7080;
+    color: var(--gray);
 }
 
 .newsletterForm input[type="submit"] {
@@ -1192,8 +1217,8 @@ header nav {
    PARTNER SECTION
    ========================================================================== */
 .partners{
-  background-color: #ffffff;
-    color: #111827;
+  background-color: var(--white);
+    color: var(--text);
     padding: 64px 48px;
 }
 
@@ -1384,7 +1409,7 @@ header nav {
     margin-left: auto;         /* empurra o +25€ para a direita */
     font-size: 13px;
     font-weight: 500;
-    color: #4a5070;
+    color: var(--grayBlue);
 }
 
 /* Bloco da direita: os resultados, num cartão translúcido sobre o azul-noite */
@@ -1413,7 +1438,7 @@ header nav {
     background-color: var(--cream);
     font-size: 13px;
     line-height: 1.5;
-    color: #3b4062;
+    color: var(--grayBlue);
 }
 
 /* "Week days" e "Weekend" a negrito, como títulos */
@@ -1427,27 +1452,12 @@ header nav {
     grid-column: 1 / -1;              /* ocupa da primeira à última coluna */
 }
 
-/* Botão: ocupa a largura toda do form (o flex em coluna estica-o) */
-#btnCalculatePrice,
-#btnConfirmBuy {
-    height: 52px;
-    padding: 0 24px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--pink);
-    color: var(--white);
-    font: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-#btnCalculatePrice:hover,
-#btnConfirmBuy:hover {
-    background-color: var(--pinkDark);
+/* Botões cor-de-rosa da secção de bilhetes (Calculate, Confirm, Complete purchase):
+   usam a classe .btnPink e aqui só ficam mais altos, para alinharem com o Cancel.
+   O Calculate ocupa a largura toda do form (o flex em coluna estica-o) */
+.tickets .btnPink {
+    height: 48px;
+    padding: 0 28px;
 }
 
 /* ---------- Resultados (bloco da direita) ---------- */
@@ -1599,12 +1609,14 @@ header nav {
     color: var(--white);
 }
 
-/* Botões Confirm e Cancel: mesmo tamanho, cores diferentes */
-#btnConfirmTickets,
+/* Cancel é secundário: só contorno, com a mesma altura dos botões cor-de-rosa */
 #btnCancelTickets {
     height: 48px;
     padding: 0 28px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 6px;
+    background-color: transparent;
+    color: var(--white);
     font: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -1612,23 +1624,6 @@ header nav {
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
-}
-
-#btnConfirmTickets {
-    border: none;
-    background-color: var(--pink);
-    color: var(--white);
-}
-
-#btnConfirmTickets:hover {
-    background-color: var(--pinkDark);
-}
-
-/* Cancel é secundário: só contorno */
-#btnCancelTickets {
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    background-color: transparent;
-    color: var(--white);
 }
 
 #btnCancelTickets:hover {
@@ -1708,7 +1703,7 @@ header nav {
 .confirmMessage p {
     font-size: 16px;
     line-height: 1.5;
-    color: #3b4062;
+    color: var(--grayBlue);
 }
 
 /* Animações de entrada: o véu aparece aos poucos e a caixa cresce ligeiramente */
@@ -1818,6 +1813,21 @@ footer{
 
 /* ---------- Até 1200px: portátil e tablet ---------- */
 @media (max-width: 1200px) {
+
+    /* PAST SPEAKERS: com menos de 1200px já não cabem 4 cartões; em vez de deslizar,
+       mostram-se todos, em várias linhas, e as setas desaparecem */
+    .speakersList {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #slideEnd:checked ~ .speakersList {
+        transform: none;
+    }
+
+    .carouselButtons {
+        display: none;
+    }
 
     /* HEADER: menu hamburger.
        A nav passa a ser a referência do painel que abre por baixo */
@@ -2043,6 +2053,24 @@ footer{
     .keynoteList {
         grid-template-columns: repeat(2, 1fr);
         gap: 32px 16px;
+    }
+
+    /* PAST SPEAKERS: 2 cartões por linha, mais baixos */
+    .speakersList {
+        gap: 12px;
+        padding: 0 20px;
+    }
+
+    .speakersList > li {
+        flex-basis: calc((100% - 12px) / 2);
+    }
+
+    .speakersList a {
+        height: 240px;
+    }
+
+    .speakerCard {
+        padding: 12px;
     }
 
     /* EXPERIENCE: 1 coluna */

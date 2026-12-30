@@ -7,7 +7,7 @@
     - Esclarecimento de conceitos de HTML, CSS e JavaScript.
     - Criação de um mockup para a secção de compra de bilhetes.
     - Deteção de erros no JavaScript.
-    - Revisão do HTML e do CSS.
+    - Revisão do HTML, CSS e JS.
 -->
 <html lang="en-GB">
 
@@ -328,7 +328,7 @@
         <section class="highlights">
             <h2>Event highlights</h2>
             <div class="video">
-                <iframe src="https://player.vimeo.com/video/1170741291" title="MWC event highlights"
+                <iframe src="https://player.vimeo.com/video/1170741291?title=0&byline=0&portrait=0" title="MWC event highlights"
                     allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
         </section>
@@ -336,6 +336,9 @@
         <section class="pastSpeakers">
             <h2>Past MWC speakers</h2>
             <div class="carousel">
+                <!-- Carrossel só com CSS: cada rádio é uma posição (início/fim) e as setas são labels ligados a eles -->
+                <input type="radio" name="slide" id="slideStart" class="slideRadio" checked>
+                <input type="radio" name="slide" id="slideEnd" class="slideRadio">
                 <ul class="speakersList">
                     <li>
                         <a href="#">
@@ -411,8 +414,8 @@
                     </li>
                 </ul>
                 <div class="carouselButtons">
-                    <button type="button"><span class="srOnly">Previous slide</span></button>
-                    <button type="button"><span class="srOnly">Next slide</span></button>
+                    <label for="slideStart"><span class="srOnly">Previous slide</span></label>
+                    <label for="slideEnd"><span class="srOnly">Next slide</span></label>
                 </div>
             </div>
         </section>
@@ -592,7 +595,7 @@
                             <p class="discountNote">Get 10% off when you book 2 days, or 20% off for 3 days or more.
                                 Discount applies to tickets only.</p>
                         </div>
-                        <button id="btnCalculatePrice" type="submit">Calculate Price</button>
+                        <button class="btnPink" id="btnCalculatePrice" type="submit">Calculate Price</button>
                     </form>
                 </div>
 
@@ -642,8 +645,8 @@
                                 <p></p>
                             </div>
                         </div>
-                        <button id="btnConfirmTickets" type="button">Confirm</button>
-                        <button id="btnConfirmBuy" type="button" hidden>Complete purchase</button>
+                        <button class="btnPink" id="btnConfirmTickets" type="button">Confirm</button>
+                        <button class="btnPink" id="btnConfirmBuy" type="button" hidden>Complete purchase</button>
                         <button id="btnCancelTickets" type="button">Cancel</button>
                     </div>
                 </div>

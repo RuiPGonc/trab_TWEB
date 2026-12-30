@@ -16,15 +16,12 @@ const btnCancelTickets = document.querySelector('#btnCancelTickets');
 const btnConfirmBuy = document.querySelector('#btnConfirmBuy');
 const btnViewDetails = document.querySelector('#viewDetailsBtn');
 
-
-//const priceDetailsPannel = document.querySelector('#priceDetails');
 const resumePanel = document.querySelector('#resumePanel');
-const buyerFormPannel = document.querySelector('#buyerForm');
+const buyerFormPanel = document.querySelector('#buyerForm');
 const confirmMessage = document.querySelector('#confirmMessage');
 const confirmMessageTitle = document.querySelector('#confirmMessage h3');
 const confirmMessageTxt = document.querySelector('#confirmMessage p');
 
-const buyerForm = document.querySelector('#buyerForm');
 const calculatePriceForm = document.querySelector('#calculatePriceForm');
 const formErrors = document.querySelector('#formErrors');
 const priceSubtotal = document.querySelector('#priceSubtotal');
@@ -77,7 +74,7 @@ btnConfirmBuy.addEventListener('click', function (event) {
 
     if(valid){
         fillConfirmMessage();               
-        showConfirmMessagePannel();         
+        showConfirmMessagePanel();         
 
         clearTimeout(confirmTimer);         // se já havia uma contagem a decorrer, cancela-a
         confirmTimer = setTimeout(hideConfirmMessage, 4000);   // fecha sozinha ao fim de 4000 ms = 4 s
@@ -107,14 +104,14 @@ calculatePriceForm.addEventListener("submit",function(event){
     if(!validateBuyForm()){
         return;
     }
-    showResumePannel();
+    showResumePanel();
     calculatePrice();
 
 })
 
 btnConfirmTickets.addEventListener("click", function(event){
     event.preventDefault();
-    showBuyerFormPannel();
+    showBuyerFormPanel();
    
 })
 function fillConfirmMessage(){
@@ -165,14 +162,14 @@ function calculatePrice(){
         day.setDate(start.getDate() + d);        // avança d dias
 
         let val=0;
-        if(ticketType.value=="VIP"){
-            if(day.getDate()==20 || day.getDate()==21){   
+        if(ticketType.value==="VIP"){
+            if(day.getDate()===20 || day.getDate()===21){   
               val=70;
             }else{
               val=50;
             }
         }else{
-            if(day.getDate()==20 || day.getDate()==21){   
+            if(day.getDate()===20 || day.getDate()===21){   
               val=45;
             }else{
               val=30;
@@ -262,9 +259,7 @@ function fillTicketsSection(type,number){
 
 function calculateFinalPrice(tickets,num,workshop,discount){
     let price=tickets;
-    if(discount.length>0){
-        price-=price*discount[0].value;
-    }
+    price-=price*discount.value;    // sem desconto, value é 0 e o preço fica igual
 
       if(workshop){
        price+=25*num;
@@ -273,20 +268,15 @@ function calculateFinalPrice(tickets,num,workshop,discount){
     return price;
 }
 
+
 function getDiscount(days){
-  let discount=[];
-    if(days==2){
-        discount.push({
-            value:0.1,
-            description:"Discount 2 days(-10%)"
-        })
-    }else if(days>=3){
-          discount.push({
-            value:0.2,
-            description:"Discount "+ days + " days(-20%)"
-        })
+    if(days===2){
+        return { value: 0.1, description: "Discount 2 days (-10%)" };
     }
-    return discount;
+    if(days>=3){
+        return { value: 0.2, description: "Discount " + days + " days (-20%)" };
+    }
+    return { value: 0, description: "" };
 }
 
 function toEuro(val){
@@ -319,9 +309,9 @@ function fillPriceSection(price,workshop,discount,total){
     totalTicketsValue.textContent = toEuro(ticketsSubtotal);
 
 
-    if(discount.length>0){
-        totalDiscountText.textContent = discount[0].description;
-        totalDiscountValue.textContent = toEuro(-ticketsSubtotal * discount[0].value);
+    if(discount.value>0){
+        totalDiscountText.textContent = discount.description;
+        totalDiscountValue.textContent = toEuro(-ticketsSubtotal * discount.value);
         totalDiscountRow.hidden = false;
     }else{
         totalDiscountRow.hidden = true; //se não houver desconto a linha não aparece
@@ -380,13 +370,13 @@ function validateBuyForm() {
     return errors.length === 0; //true or false
 }
 
-function showResumePannel() { resumePanel.hidden = false;}
-function showBuyerFormPannel() { 
-    buyerForm.hidden= false;
+function showResumePanel() { resumePanel.hidden = false;}
+function showBuyerFormPanel() { 
+    buyerFormPanel.hidden= false;
     btnConfirmTickets.hidden=true;
     btnConfirmBuy.hidden=false;
 }
-function showConfirmMessagePannel() { confirmMessage.hidden= false;}
+function showConfirmMessagePanel() { confirmMessage.hidden= false;}
 function hideConfirmMessage() { 
     confirmMessage.hidden = true;
     resetPanel();
@@ -395,7 +385,7 @@ function hideConfirmMessage() {
 
 function resetPanel() {
     resumePanel.hidden = true; // alterar o css aqui não resulta porque há um important no css a editar o hidden.
-    buyerFormPannel.hidden = true; 
+    buyerFormPanel.hidden = true; 
     btnConfirmBuy.hidden=true;
     btnConfirmTickets.hidden=false;
     confirmMessage.hidden = true;
@@ -406,6 +396,8 @@ function resetPanel() {
     workshop.checked = false;
     userEmail.value="";
     userName.value="";
-    userEmail.setCustomValidity('');
-    userName.setCustomValidity('');
+    nameError.textContent = "";
+    emailError.textContent = "";
+    userName.classList.remove("inputError");
+    userEmail.classList.remove("inputError");
 }
